@@ -1,0 +1,377 @@
+/* app/diagnose/actions/page.module.css */
+
+.subpage {
+  padding-top: 29px;
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.pageIntro h1 {
+  margin: 4px 0 3px;
+  color: #1e3351;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+
+.pageIntro p {
+  margin: 0;
+  color: #6c7688;
+  font-size: 12px;
+}
+
+/* 右上の負荷バッジ（赤・オレンジ・緑） */
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.levelBadge i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badgeHigh {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.badgeMid {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+.badgeLow {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+/* 上部の青いサマリーバー */
+.actionSummary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border: 1px solid #e5edf8;
+  border-radius: 9px;
+  background: #edf4ff;
+}
+
+.summaryScore {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2864dc;
+  white-space: nowrap;
+}
+
+.summaryScore span {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.summaryScore b {
+  color: #1e3351;
+  font-size: 19px;
+}
+
+.summaryScore small {
+  color: #64748b;
+  font-size: 12px;
+  margin-left: 1px;
+}
+
+.actionSummary > p {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 0;
+  color: #334155;
+  font-size: 12px;
+}
+
+.actionSummary > p svg {
+  flex: none;
+  color: #2864dc;
+}
+
+/* アクションリスト（アコーディオンカード） */
+.actionList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.actionCard {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.actionHead {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 18px;
+  gap: 14px;
+  border: 0;
+  background: white;
+  text-align: left;
+}
+
+.actionNumber {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2864dc;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.n2 {
+  color: #5b73c4;
+  background: #f1f3ff;
+}
+
+.n3 {
+  color: #2f8568;
+  background: #eef7f3;
+}
+
+.actionTitle {
+  min-width: 0;
+  flex: 1;
+}
+
+.actionTitle h2 {
+  margin: 0 0 6px;
+  color: #1e3351;
+  font-size: 14px;
+}
+
+.actionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #5e6b7e;
+  font-size: 11px;
+}
+
+.priorityBadge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.priorityHigh {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.priorityMid {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.priorityLow {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.actionChevron {
+  color: #4d545d;
+  transition: transform 0.15s;
+}
+
+.expanded .actionChevron {
+  transform: rotate(180deg);
+}
+
+/* 手順詳細エリア */
+.actionDetails {
+  padding: 4px 20px 18px 68px;
+  border-top: 1px solid #f4f6fa;
+}
+
+.detailLabel {
+  margin: 10px 0 10px;
+  color: #526680;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.actionDetails ol {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.actionDetails li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.actionDetails li span {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #2864dc;
+  background: #edf4ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* フッターボタン群 */
+.actionFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.footerRight {
+  display: flex;
+  gap: 8px;
+}
+
+.buttonSave {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  color: #334155;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.buttonSave:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.saved {
+  color: #16a34a;
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 560px) {
+  .pageIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .pageIntro h1 {
+    font-size: 21px;
+  }
+  .pageIntro p {
+    font-size: 10px;
+  }
+  .actionSummary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .actionSummary > p {
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+  .actionHead {
+    padding: 13px 12px;
+    gap: 10px;
+  }
+  .actionNumber {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+  .actionTitle h2 {
+    font-size: 12px;
+  }
+  .actionMeta {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .actionDetails {
+    padding-left: 52px;
+    padding-right: 14px;
+  }
+  .actionDetails li {
+    font-size: 11px;
+  }
+  .actionFooter {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .footerRight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .buttonSave,
+  .footerRight :global(.button-primary) {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+}
+
+/* ↓ この外側（一番下）に貼り付ける！ */
+.backButton {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  color: #334155;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backButton:hover {
+  background: #f8fafc;
+}

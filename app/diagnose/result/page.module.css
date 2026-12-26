@@ -1,0 +1,511 @@
+/* app/diagnose/result/page.module.css */
+
+.subpage {
+  padding-top: 29px;
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.pageIntro h1 {
+  margin: 4px 0 3px;
+  color: #1e3351;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+
+.pageIntro p {
+  margin: 0;
+  color: #7988a0;
+  font-size: 12px;
+}
+
+.introActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* パターンA：淡い青背景＋青文字（一番おすすめ・主役ボタンと喧嘩しない） */
+.newDiagnoseBtn {
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #2864dc;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.newDiagnoseBtn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.resultOverview {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 13px;
+}
+
+.scoreCard,
+.metricCard,
+.metricSmall,
+.causesPanel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.scoreCard {
+  padding: 17px 19px 13px;
+}
+
+.scoreCardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #535f70;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scoreIcon {
+  color: #7390b9;
+}
+
+.scoreMain {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 14px 0 15px;
+}
+
+.scoreRing {
+  width: 106px;
+  height: 106px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#ef4444 var(--score), #f0f2f6 var(--score));
+  position: relative;
+}
+
+.scoreRing::before {
+  content: '';
+  width: 84px;
+  height: 84px;
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+}
+
+.scoreRing > div {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.scoreRing strong {
+  color: #253b59;
+  font-size: 29px;
+  letter-spacing: -1.3px;
+}
+
+.scoreRing small {
+  color: #717983;
+  font-size: 12px;
+}
+
+.scoreCardMid .scoreRing {
+  background: conic-gradient(#f59e0b var(--score), #f0f2f6 var(--score));
+}
+
+.scoreCardLow .scoreRing {
+  background: conic-gradient(#22c55e var(--score), #f0f2f6 var(--score));
+}
+
+.scoreVerdict {
+  max-width: 300px;
+}
+
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.levelBadge i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badgeHigh {
+  color: #fe0101;
+  background: #fef2f2;
+}
+
+.badgeMid {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+.badgeLow {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.scoreVerdict p {
+  margin: 8px 0 0;
+  color: #1e2023;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.scoreFoot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid #edf0f5;
+  color: #353a3f;
+  font-size: 11px;
+}
+
+.scoreFoot b {
+  color: #60728b;
+  font-size: 11px;
+}
+
+.scoreFootSep {
+  margin-left: auto;
+  width: 1px;
+  height: 12px;
+  background: #e6eaf0;
+}
+
+.estimateLabel {
+  color: #a1aab6;
+  font-size: 11px;
+}
+
+.metricsColumn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metricCard {
+  padding: 13px 13px 11px;
+}
+
+.metricIcon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 9px;
+  border-radius: 7px;
+}
+
+.metricIconBlue {
+  color: #3875dc;
+  background: #edf4ff;
+}
+
+.metricIconIndigo {
+  color: #617fce;
+  background: #f0f2ff;
+}
+
+.metricCard > span {
+  display: block;
+  color: #727a85;
+  font-size: 11px;
+}
+
+.metricCard > strong {
+  display: block;
+  margin-top: 1px;
+  color: #2c4568;
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+
+.metricCard > strong small {
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+.metricProgress {
+  height: 3px;
+  margin-top: 9px;
+  border-radius: 2px;
+  background: #eef1f5;
+  overflow: hidden;
+}
+
+.metricProgress i {
+  height: 100%;
+  display: block;
+  border-radius: 2px;
+}
+
+.barHigh {
+  background: #ef4444;
+}
+
+.barMid {
+  background: #f59e0b;
+}
+
+.barLow {
+  background: #22c55e; /* 50%未満（低負荷）：緑 */
+}
+
+.metricSmall {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 74px 1fr 76px 1.2fr;
+  gap: 7px;
+  align-items: center;
+  padding: 11px 13px;
+}
+
+.metricSmall span {
+  color: #526680;
+  font-size: 11px;
+}
+
+.metricSmall b {
+  color: #526680;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.browserInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.causesPanel {
+  margin-top: 15px;
+  padding: 18px 19px 17px;
+}
+
+.screenshotPanel {
+  margin-bottom: 20px;
+}
+
+.sectionHeadingCompact {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.sectionHeadingCompact h2 {
+  margin: 5px 0 0;
+  color: #213550;
+  font-size: 17px;
+  letter-spacing: -0.5px;
+}
+
+.screenshotTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoomBtn {
+  font-size: 11px;
+  padding: 6px 12px;
+}
+
+.screenshotBox {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 12px;
+  text-align: center;
+}
+
+.screenshotImg {
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.causesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.causeCard {
+  padding: 12px;
+  border: 1px solid #edf0f4;
+  border-radius: 7px;
+}
+
+.causeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #3a3f45;
+  font-size: 12px;
+}
+
+.probability {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.probability i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.probHigh {
+  color: #fe0101;
+}
+
+.probMid {
+  color: #d97706;
+}
+
+.probLow {
+  color: #16a34a;
+}
+
+.causeCard h3 {
+  margin: 9px 0 5px;
+  color: #010812;
+  font-size: 13px;
+}
+
+.causeCard p {
+  margin: 0;
+  color: #575c63;
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.causeNote {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #f0f2f5;
+  color: #6b6e72;
+  font-size: 9px;
+}
+
+.actionCta {
+  margin-top: 14px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 800px) {
+  .resultOverview {
+    grid-template-columns: 1fr;
+  }
+  .metricSmall {
+    grid-template-columns: 74px 1fr 76px 1.2fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pageIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .pageIntro h1 {
+    font-size: 21px;
+  }
+  .pageIntro p {
+    font-size: 10px;
+  }
+  .scoreCard {
+    padding: 14px;
+  }
+  .scoreMain {
+    gap: 13px;
+  }
+  .scoreRing {
+    width: 88px;
+    height: 88px;
+  }
+  .scoreRing::before {
+    width: 70px;
+    height: 70px;
+  }
+  .scoreRing strong {
+    font-size: 24px;
+  }
+  .scoreVerdict p {
+    font-size: 10px;
+  }
+  .scoreFoot {
+    flex-wrap: wrap;
+  }
+  .scoreFootSep {
+    margin-left: auto;
+  }
+  .metricsColumn {
+    gap: 7px;
+  }
+  .metricCard {
+    padding: 10px;
+  }
+  .metricSmall {
+    grid-template-columns: 67px 1fr;
+    row-gap: 7px;
+  }
+  .sectionHeadingCompact {
+    align-items: flex-start;
+    gap: 8px;
+    flex-direction: column;
+  }
+  .causesPanel {
+    padding: 14px 12px;
+  }
+  .causesGrid {
+    grid-template-columns: 1fr;
+  }
+  .causeCard {
+    padding: 11px;
+  }
+}

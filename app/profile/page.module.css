@@ -1,0 +1,234 @@
+/* app/mypage/page.module.css */
+
+.subpage {
+  padding-top: 29px;
+}
+
+.loadingText {
+  color: #64748b;
+  font-size: 13px;
+  padding: 24px 0;
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.pageIntro h1 {
+  margin: 4px 0 3px;
+  color: #1e3351;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+
+.pageIntro p {
+  margin: 0;
+  color: #5f6979;
+  font-size: 12px;
+}
+
+/* 通知バーの色分け */
+.errorNotice {
+  margin-bottom: 16px;
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.successNotice {
+  margin-bottom: 16px;
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+/* 未ログイン時の案内パネル */
+.loginPromptPanel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.loginPromptPanel p {
+  margin: 0 0 16px;
+  color: #475569;
+  font-size: 13px;
+}
+
+/* プロフィール設定パネル */
+.profilePanel {
+  max-width: 640px;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.panelIcon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #2864dc;
+  background: #edf4ff;
+  border-radius: 8px;
+}
+
+.panelTitle h2 {
+  margin: 0;
+  color: #1e3351;
+  font-size: 15px;
+}
+
+.panelTitle p {
+  margin: 5px 0 0;
+  color: #454c57;
+  font-size: 12px;
+}
+
+/* アイコン設定エリア */
+.avatarSection {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0 22px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.avatarImage {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #cbd5e1;
+}
+
+.avatarFallback {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 2px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.avatarActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.uploadLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: fit-content;
+  font-size: 13px;
+}
+
+.uploadDisabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.avatarHint {
+  font-size: 13px;
+  color: #54606f;
+}
+
+/* アカウント情報リスト */
+.infoList {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.infoLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.infoEmail {
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.statusBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 560px) {
+  .pageIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .pageIntro h1 {
+    font-size: 21px;
+  }
+  .pageIntro p {
+    font-size: 10px;
+  }
+  .profilePanel {
+    padding: 18px 16px;
+  }
+  .avatarSection {
+    gap: 16px;
+  }
+}

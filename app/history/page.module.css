@@ -1,0 +1,624 @@
+/* app/history/page.module.css */
+
+.subpage {
+  padding-top: 29px;
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.pageIntro h1 {
+  margin: 4px 0 3px;
+  color: #1e3351;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+
+.pageIntro p {
+  margin: 0;
+  color: #5f6979;
+  font-size: 12px;
+}
+
+/* 未ログイン時の案内パネル */
+.loginPromptPanel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.loginPromptPanel p {
+  margin: 0 0 16px;
+  color: #475569;
+  font-size: 12px;
+}
+
+/* 上段の統計カード3つ */
+.historyStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.statCard {
+  min-height: 104px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.statTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statLabel {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: #2864dc;
+  background: #edf4ff;
+}
+
+.statValue {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 5px;
+  color: #1e3351;
+}
+
+.statValue strong {
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+}
+
+.statValue small {
+  color: #424b58;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.statFoot {
+  display: block;
+  margin-top: 8px;
+  color: #6f7985;
+  font-size: 11px;
+}
+
+.trendGood {
+  gap: 4px;
+  color: #16a34a;
+}
+
+.trendGood strong {
+  color: #16a34a;
+}
+
+/* 中段のグラフ＆最近の診断 */
+.historyLayout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.historyPanel,
+.historyTablePanel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.historyPanel {
+  padding: 18px;
+}
+
+.historyPanelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.historyPanelHead h2,
+.tableHeading h2 {
+  margin: 0;
+  color: #1c2c43;
+  font-size: 15px;
+}
+
+.historyPanelHead p,
+.tableHeading p {
+  margin: 8px 0 0;
+  color: #4d535a;
+  font-size: 11px;
+}
+
+.periodSelect {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #5b697c;
+  background: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 棒グラフエリア */
+.chartArea {
+  height: 165px;
+  display: flex;
+  margin-top: 16px;
+}
+
+.chartYLabels {
+  width: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 0 21px;
+  color: #646d79;
+  font-size: 11px;
+}
+
+.chartPlot {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+
+.chartGrid {
+  position: absolute;
+  inset: 0 0 21px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chartGrid i {
+  border-top: 1px dashed #b3b7ba;
+}
+
+.chartBars {
+  position: absolute;
+  inset: 0 0 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+}
+
+.chartBarWrap {
+  width: 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.chartBar {
+  width: 65%;
+  min-height: 5px;
+  position: relative;
+  z-index: 1;
+  border-radius: 4px 4px 0 0;
+}
+
+.barHigh {
+  background: #ef4444;
+}
+
+.barMid {
+  background: #f59e0b;
+}
+
+.barLow {
+  background: #22c55e;
+}
+
+.chartBar span {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chartBarWrap small {
+  height: 21px;
+  padding-top: 5px;
+  color: #535b68;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.chartEmpty {
+  color: #5c646e;
+  font-size: 13px;
+  margin: auto;
+}
+
+.chartLegend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 9px;
+  border-top: 1px solid #f0f2f5;
+  color: #57606d;
+  font-size: 12px;
+}
+
+.chartLegend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chartLegend i {
+  width: 8px;
+  height: 8px;
+  display: block;
+  border-radius: 2px;
+}
+
+.legendHigh {
+  background: #ef4444;
+}
+
+.legendMid {
+  background: #f59e0b;
+}
+
+.legendLow {
+  background: #22c55e;
+}
+
+/* 最近の診断カード */
+.recentScore {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 15px;
+}
+
+.recentScoreRing {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 21px;
+  border: 4px solid #cbd5e1;
+  border-radius: 50%;
+  color: #1e3351;
+}
+
+.ringHigh {
+  border-color: #fecaca;
+  border-top-color: #ef4444;
+  border-left-color: #ef4444;
+}
+
+.ringMid {
+  border-color: #fde68a;
+  border-top-color: #f59e0b;
+  border-left-color: #f59e0b;
+}
+
+.ringLow {
+  border-color: #bbf7d0;
+  border-top-color: #22c55e;
+  border-left-color: #22c55e;
+}
+
+.recentScoreRing strong {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.recentScoreRing small {
+  color: #41474f;
+  font-size: 10px;
+}
+
+.recentScore > div:last-child p {
+  margin: 7px 0 0;
+  color: #4f5967;
+  font-size: 12px;
+}
+
+.recentMetrics {
+  display: flex;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid #eef1f5;
+  border-bottom: 1px solid #eef1f5;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.recentMetrics span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.recentMetrics b {
+  color: #1e3351;
+  font-size: 12px;
+}
+
+.recentLink {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 0;
+  color: #2864dc;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recentLink:hover {
+  text-decoration: underline;
+}
+
+.recentEmpty {
+  color: #64748b;
+  font-size: 13px;
+  padding: 24px 0;
+}
+
+/* 負荷判定バッジ（赤・オレンジ・緑） */
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.levelBadge i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badgeHigh {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.badgeMid {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+.badgeLow {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+/* 下段の診断一覧テーブル */
+.historyTablePanel {
+  padding: 18px 18px 12px;
+}
+
+.tableHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.searchButton:hover {
+  background: #f8fafc;
+}
+
+.tableScroll {
+  overflow: auto;
+}
+
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.historyTable th {
+  padding: 10px 10px;
+  background: #f7f9fb;
+  color: #64748b;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.historyTable td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #eff1f5;
+  color: #334155;
+  font-size: 13px;
+}
+
+.historyTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableEmpty {
+  text-align: center;
+  padding: 24px;
+  color: #64748b;
+}
+
+.dateCell {
+  color: #334155;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.browserCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.historyTable td.scoreCell {
+  color: #1e3351;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.scoreCell small {
+  margin-left: 2px;
+  color: #656d77;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.actionsCell {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.detailsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: #2864dc;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.detailsLink:hover {
+  text-decoration: underline;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.deleteBtn:hover {
+  text-decoration: underline;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0 2px;
+  border-top: 1px solid #eff1f5;
+  color: #3c4148;
+  font-size: 12px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 800px) {
+  .historyLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pageIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .pageIntro h1 {
+    font-size: 21px;
+  }
+  .pageIntro p {
+    font-size: 10px;
+  }
+  .historyStats {
+    gap: 6px;
+  }
+  .statCard {
+    min-height: 89px;
+    padding: 10px 8px;
+  }
+  .statLabel {
+    font-size: 9px;
+  }
+  .statValue strong {
+    font-size: 19px;
+  }
+  .statValue small {
+    font-size: 9px;
+  }
+  .statFoot {
+    font-size: 8px;
+  }
+  .statIcon {
+    width: 22px;
+    height: 22px;
+  }
+  .chartArea {
+    height: 135px;
+  }
+  .historyPanel {
+    padding: 13px;
+  }
+  .historyTablePanel {
+    padding: 13px 10px 8px;
+  }
+}
