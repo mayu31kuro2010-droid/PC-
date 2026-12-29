@@ -2,22 +2,43 @@ import { supabase } from './supabaseClient';
 
 // 1. 自作usersテーブルへの同期（AuthのIDと一致させてRLSと外部キー制約を保つ）
 export async function syncUserRecord(userId: string, email: string) {
-  const { data: existingUser } = await supabase
+  // 1. まず現在の ID で検索
+  const { data: userById } = await supabase
     .from('users')
     .select('*')
     .eq('id', userId)
     .maybeSingle();
 
-  if (existingUser) return existingUser;
+  if (userById) return userById;
 
-  const { data: newUser, error } = await supabase
+  // 2. 同じメールアドレスの古いレコードがあれば削除して作り直す
+  if (email) {
+    await supabase
+      .from('users')
+      .delete()
+      .eq('email', email);
+  }
+
+  // 3. 現在の新しい ID で新規登録（同時実行による重複エラーは許容）
+  const { error: insertError } = await supabase
     .from('users')
-    .insert([{ id: userId, email }])
-    .select()
-    .single();
+    .upsert(
+      { id: userId, email: email || '' },
+      { onConflict: 'id', ignoreDuplicates: true }
+    );
 
-  if (error) throw error;
-  return newUser;
+  if (insertError && insertError.code !== '23505') {
+    console.error('Supabase syncUserRecord detail:', insertError.message, insertError.code);
+  }
+
+  // 4. 登録された（または並行処理で先に登録された）レコードを取得して返す
+  const { data: finalUser } = await supabase
+    .from('users')
+    .select('*')
+    .eq('id', userId)
+    .maybeSingle();
+
+  return finalUser || { id: userId, email: email || '' };
 }
 
 // 2. メール＆パスワードで新規登録（Sign Up）
@@ -47,7 +68,7 @@ export async function signInWithGoogle() {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: typeof window !== 'undefined' ? window.location.origin : undefined,
+      redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : undefined,
       queryParams: {
         prompt: 'select_account',
       },
@@ -62,7 +83,7 @@ export async function signInWithGitHub() {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'github',
     options: {
-      redirectTo: typeof window !== 'undefined' ? window.location.origin : undefined,
+      redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : undefined,
     },
   });
   if (error) throw error;
@@ -184,3 +205,14 @@ export async function getUserProfile(userId: string) {
   if (error) throw error;
   return data;
 }
+
+// lib/diagnosisService.ts の末尾に追加
+export function formatJSTDate(dateStr?: string): string {
+  if (!dateStr) return '-'
+  // 末尾に Z やタイムゾーン指定(+09:00等)がない場合は UTC として扱うために Z を付与
+  const normalized = /Z|[+-]\d{2}:?\d{2}$/.test(dateStr) ? dateStr : `${dateStr}Z`
+  return new Date(normalized).toLocaleString('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+  })
+}
+

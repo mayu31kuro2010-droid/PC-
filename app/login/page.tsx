@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { Activity, ArrowRight, ChevronLeft, CircleHelp, X } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { ArrowRight, ChevronLeft, CircleHelp, X } from 'lucide-react'
 import {
   signInWithEmail,
   signInWithGitHub,
@@ -12,13 +12,29 @@ import {
 } from '@/lib/diagnosisService'
 import styles from './page.module.css'
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [authTab, setAuthTab] = useState<'login' | 'signup'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
+
+  useEffect(() => {
+    const errorCode = searchParams.get('error_code')
+    const errorDescription = searchParams.get('error_description')
+
+    if (errorCode === 'bad_oauth_state' || errorDescription?.includes('expired')) {
+      setNotice('認証の有効期限が切れました。もう一度お試しください。')
+    } else if (errorDescription) {
+      setNotice('ログイン処理中にエラーが発生しました。もう一度お試しください。')
+    }
+
+    if (errorCode || errorDescription) {
+      router.replace('/login', { scroll: false })
+    }
+  }, [searchParams, router])
 
   function validateEmail(value: string): boolean {
     const trimmed = value.trim()
@@ -73,7 +89,7 @@ export default function LoginPage() {
   return (
     <div className={`page-content ${styles.authWrap}`}>
       <div className={styles.authCard}>
-                        <div className={`eyebrow ${styles.eyebrowCenter}`}>PC PERFORMANCE CHECK</div>
+        <div className={`eyebrow ${styles.eyebrowCenter}`}>PC PERFORMANCE CHECK</div>
         <h1 className={styles.title}>ログイン / 新規登録</h1>
         <p className={styles.authDesc}>アカウントにログインして、PCの負荷状態やパフォーマンスを診断しましょう。</p>
         <div className={styles.authTabs}>
@@ -149,7 +165,21 @@ export default function LoginPage() {
         <Link href="/diagnose" className={styles.guestButton}>ログインせずに診断する</Link>
         <Link href="/" className={styles.authBack}><ChevronLeft size={15} /> ホームへ戻る</Link>
       </div>
-      {notice && <div className="notice-bar"><CircleHelp size={16} />{notice}<button onClick={() => setNotice('')}><X size={15} /></button></div>}
+      {notice && (
+        <div className="notice-bar">
+          <CircleHelp size={16} />
+          {notice}
+          <button type="button" onClick={() => setNotice('')}><X size={15} /></button>
+        </div>
+      )}
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
   )
 }

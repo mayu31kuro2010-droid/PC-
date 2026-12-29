@@ -27,10 +27,52 @@ const ALLOWED_WORKS = [
   'その他',
 ]
 
+// 画像をAI解析用に軽量リサイズ（最大幅1280px・JPEG圧縮）してBase64化するヘルパー
+function fileToBase64(file: File): Promise<{ data: string; mimeType: string }> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    const objectUrl = URL.createObjectURL(file)
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl)
+      const MAX_WIDTH = 1280
+      let width = img.width
+      let height = img.height
+
+      if (width > MAX_WIDTH) {
+        height = Math.round((height * MAX_WIDTH) / width)
+        width = MAX_WIDTH
+      }
+
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) {
+        reject(new Error('Canvasの初期化に失敗しました'))
+        return
+      }
+
+      ctx.drawImage(img, 0, 0, width, height)
+      // JPEG 85% で圧縮することでデータ量を大幅に削減しつつ文字の鮮明さを維持
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85)
+      const base64Data = dataUrl.split(',')[1]
+      resolve({ data: base64Data, mimeType: 'image/jpeg' })
+    }
+
+    img.onerror = (err) => {
+      URL.revokeObjectURL(objectUrl)
+      reject(err)
+    }
+
+    img.src = objectUrl
+  })
+}
+
 export default function DiagnosePage() {
   const router = useRouter()
-  const [cpu, setCpu] = useState(88)
-  const [memory, setMemory] = useState(76)
+  const [cpu, setCpu] = useState(0)
+  const [memory, setMemory] = useState(0)
   const [browser, setBrowser] = useState('')
   const [customBrowser, setCustomBrowser] = useState('')
   const [work, setWork] = useState('')
@@ -115,8 +157,16 @@ export default function DiagnosePage() {
       setLoading(true)
 
       let uploadedScreenshotUrl: string | null = null
+      let imagePayload: { data: string; mimeType: string } | null = null
+
       if (screenshotFile) {
-        uploadedScreenshotUrl = await uploadDiagnosisScreenshot(screenshotFile)
+        // Storageへのアップロードと、AI送信用のBase64変換を並行実行
+        const [url, base64] = await Promise.all([
+          uploadDiagnosisScreenshot(screenshotFile),
+          fileToBase64(screenshotFile),
+        ])
+        uploadedScreenshotUrl = url
+        imagePayload = base64
       }
 
       const res = await fetch('/api/analyze', {
@@ -127,6 +177,7 @@ export default function DiagnosePage() {
           memory,
           browser: finalBrowser,
           work: finalWork,
+          image: imagePayload,
         }),
       })
 
@@ -138,9 +189,13 @@ export default function DiagnosePage() {
       const aiResult = await res.json()
       const fallbackScore = Math.min(100, Math.round(cpu * 0.55 + memory * 0.35 + (finalWork.includes('会議') ? 12 : 4)))
 
+      // AIが画像から数値を読み取った場合はそちらを優先反映
+      const resolvedCpu = typeof aiResult.detected_cpu === 'number' ? aiResult.detected_cpu : cpu
+      const resolvedMemory = typeof aiResult.detected_memory === 'number' ? aiResult.detected_memory : memory
+
       const currentData = {
-        cpu_usage: cpu,
-        memory_usage: memory,
+        cpu_usage: resolvedCpu,
+        memory_usage: resolvedMemory,
         browser: finalBrowser,
         work_status: finalWork,
         load_score: typeof aiResult.load_score === 'number' ? aiResult.load_score : fallbackScore,
@@ -161,7 +216,7 @@ export default function DiagnosePage() {
     }
   }
 
-      return (
+  return (
     <div className={`page-content ${styles.subpage}`}>
       <div className={styles.pageIntro}>
         <div>
@@ -286,7 +341,7 @@ export default function DiagnosePage() {
                       type="button"
                       onClick={() => {
                         setBrowser(b)
-                        if (b !== 'その他') setCustomBrowser('')
+                         if (b !== 'その他') setCustomBrowser('')
                       }}
                       className={`${styles.browserBtn} ${isSelected ? styles.browserBtnSelected : ''}`}
                     >

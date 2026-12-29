@@ -1,10 +1,31 @@
 'use client'
 
+import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Gauge, History, Monitor, ShieldCheck, Sparkles, TrendingDown, Zap } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { ArrowRight, CircleHelp, Gauge, History, Monitor, ShieldCheck, Sparkles, TrendingDown, X, Zap } from 'lucide-react'
 import styles from './page.module.css'
 
-export default function HomePage() {
+function HomeContent() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [notice, setNotice] = useState('')
+
+  useEffect(() => {
+    const errorCode = searchParams.get('error_code')
+    const errorDescription = searchParams.get('error_description')
+
+    if (errorCode === 'bad_oauth_state' || errorDescription?.includes('expired')) {
+      setNotice('認証の有効期限が切れました。右上の「ログイン」からもう一度お試しください。')
+    } else if (errorDescription) {
+      setNotice('ログイン処理中にエラーが発生しました。もう一度お試しください。')
+    }
+
+    if (errorCode || errorDescription) {
+      router.replace('/', { scroll: false })
+    }
+  }, [searchParams, router])
+
   return (
     <div className="page-content">
       <section className={styles.heroPanel}>
@@ -144,6 +165,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      {notice && (
+        <div className="notice-bar">
+          <CircleHelp size={16} />
+          {notice}
+          <button type="button" onClick={() => setNotice('')}><X size={15} /></button>
+        </div>
+      )}
     </div>
+  )
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={null}>
+      <HomeContent />
+    </Suspense>
   )
 }

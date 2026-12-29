@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Activity, ArrowDownRight, ArrowRight, ChevronDown, CircleHelp, Gauge, Globe, LogIn, Search, Trash2, X } from 'lucide-react'
-import { deleteDiagnosis, getDiagnosesByUser } from '@/lib/diagnosisService'
+import { deleteDiagnosis, formatJSTDate, getDiagnosesByUser } from '@/lib/diagnosisService'
 import styles from './page.module.css'
 
 function getBrowserLogo(browserName?: string): string | null {
@@ -108,8 +108,8 @@ export default function HistoryPage() {
           <div className={styles.historyLayout}>
             <section className={styles.historyPanel}>
               <div className={styles.historyPanelHead}>
-                <div><h2>負荷スコアの推移</h2><p>過去7回の診断結果</p></div>
-                <button type="button" className={styles.periodSelect}>過去7回 <ChevronDown size={14} /></button>
+                <div><h2>負荷スコアの推移</h2>
+                <p>過去7回の診断結果</p></div>
               </div>
               <div className={styles.chartArea}>
                 <div className={styles.chartYLabels}><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
@@ -118,7 +118,9 @@ export default function HistoryPage() {
                   <div className={styles.chartBars}>
                     {chartData.length > 0 ? chartData.map((item) => {
                       const v = item.load_score
-                      const d = new Date(item.created_at)
+                      const normalized = /Z|[+-]\d{2}:?\d{2}$/.test(item.created_at) ? item.created_at : `${item.created_at}Z`
+                      const d = new Date(new Date(normalized).toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }))
+
                       const barToneClass = v >= 70 ? styles.barHigh : v >= 40 ? styles.barMid : styles.barLow
                       return (
                         <div className={styles.chartBarWrap} key={item.id}>
@@ -151,7 +153,7 @@ export default function HistoryPage() {
                       <span className={`${styles.levelBadge} ${latest.load_score >= 70 ? styles.badgeHigh : latest.load_score >= 40 ? styles.badgeMid : styles.badgeLow}`}>
                         <i />{latest.load_score >= 70 ? '高負荷' : latest.load_score >= 40 ? '注意' : '低負荷'}
                       </span>
-                      <p>{new Date(latest.created_at).toLocaleString('ja-JP')}</p>
+                      <p>{formatJSTDate(latest.created_at)}</p>
                     </div>
                   </div>
                   <div className={styles.recentMetrics}>
@@ -189,7 +191,7 @@ export default function HistoryPage() {
                     const logoSrc = getBrowserLogo(row.browser)
                     return (
                       <tr key={row.id}>
-                        <td className={styles.dateCell}>{new Date(row.created_at).toLocaleString('ja-JP')}</td>
+                        <td className={styles.dateCell}>{formatJSTDate(row.created_at)}</td>
                         <td>
                           <span className={styles.browserCell}>
                             {logoSrc ? <img src={logoSrc} alt={row.browser} width={16} height={16} /> : (row.browser && <Globe size={15} color="#64748B" />)}

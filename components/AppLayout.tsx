@@ -15,30 +15,56 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
 
   useEffect(() => {
-    function syncAvatar() {
-      const raw = localStorage.getItem('pc_load_user')
-      if (raw) {
+    if (!user?.id) {
+      setAvatarUrl(null)
+      return
+    }
+
+    // 1. まず localStorage にあれば即座に表示
+    const raw = localStorage.getItem('pc_load_user')
+    if (raw) {
+      try {
         const parsed = JSON.parse(raw)
-        setAvatarUrl(parsed.avatar_url || null)
-        if (parsed.id && !parsed.avatar_url) {
-          getUserProfile(parsed.id)
-            .then((profile) => {
-              if (profile?.avatar_url) {
-                setAvatarUrl(profile.avatar_url)
-                localStorage.setItem('pc_load_user', JSON.stringify({ ...parsed, avatar_url: profile.avatar_url }))
-              }
-            })
-            .catch(() => {})
+        if (parsed.avatar_url) {
+          setAvatarUrl(parsed.avatar_url)
         }
-      } else {
-        setAvatarUrl(null)
+      } catch {}
+    }
+
+    // 2. DBから最新のプロフィール画像を取得して同期
+    getUserProfile(user.id)
+      .then((profile) => {
+        if (profile?.avatar_url) {
+          setAvatarUrl(profile.avatar_url)
+          const currentRaw = localStorage.getItem('pc_load_user')
+          const currentObj = currentRaw ? JSON.parse(currentRaw) : { id: user.id, email: user.email }
+          localStorage.setItem(
+            'pc_load_user',
+            JSON.stringify({ ...currentObj, avatar_url: profile.avatar_url })
+          )
+        }
+      })
+      .catch(() => {})
+
+    // 3. マイページで画像変更された瞬間に即座に反映
+    const handleProfileUpdated = (e: Event) => {
+      const customEvent = e as CustomEvent<{ avatar_url?: string }>
+      if (customEvent.detail?.avatar_url) {
+        setAvatarUrl(customEvent.detail.avatar_url)
+        return
+      }
+      const latestRaw = localStorage.getItem('pc_load_user')
+      if (latestRaw) {
+        try {
+          const parsed = JSON.parse(latestRaw)
+          setAvatarUrl(parsed.avatar_url || null)
+        } catch {}
       }
     }
 
-    syncAvatar()
-    window.addEventListener('profile-updated', syncAvatar)
-    return () => window.removeEventListener('profile-updated', syncAvatar)
-  }, [user, pathname])
+    window.addEventListener('profile-updated', handleProfileUpdated)
+    return () => window.removeEventListener('profile-updated', handleProfileUpdated)
+  }, [user?.id, user?.email])
 
   async function handleLogout() {
     try {
@@ -46,7 +72,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       localStorage.removeItem('pc_load_user')
       setAvatarUrl(null)
       setNotice('ログアウトしました。')
-      router.push('/login') 
+      router.push('/login')
     } catch (e) {
       console.error(e)
     }
@@ -105,9 +131,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
-                  alt="アイコン"
-                  className="avatar"
-                  style={{ objectFit: 'cover' }}
+                  alt={userEmail.charAt(0).toUpperCase()}
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    minWidth: '36px',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
+                  onError={() => setAvatarUrl(null)}
                 />
               ) : (
                 <div className="avatar">{userEmail.charAt(0).toUpperCase()}</div>

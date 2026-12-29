@@ -66,10 +66,10 @@ export default function ProfilePage() {
       const publicUrl = await uploadUserAvatar(user.id, file)
       setAvatarUrl(publicUrl)
 
-      const updatedUser = { ...user, avatar_url: publicUrl }
+                  const updatedUser = { ...user, avatar_url: publicUrl }
       setUser(updatedUser)
       localStorage.setItem('pc_load_user', JSON.stringify(updatedUser))
-      window.dispatchEvent(new Event('profile-updated'))
+      window.dispatchEvent(new CustomEvent('profile-updated', { detail: { avatar_url: publicUrl } }))
 
       setNotice('プロフィールアイコンを更新しました。')
     } catch (err: any) {

@@ -1,5 +1,6 @@
 'use client'
 
+import { formatJSTDate } from '@/lib/diagnosisService'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Activity, ArrowRight, ChevronLeft, CircleHelp, Cpu, HardDrive, Image as ImageIcon, Plus } from 'lucide-react'
@@ -100,7 +101,7 @@ export default function ResultPage() {
           </div>
           <div className={styles.scoreFoot}>
             <span>診断日時</span>
-            <b>{new Date(data.created_at).toLocaleString('ja-JP')}</b>
+            <b>{formatJSTDate(data.created_at)}</b>
             <span className={styles.scoreFootSep} />
             <span className={styles.estimateLabel}>Gemini AIによる分析結果</span>
           </div>
